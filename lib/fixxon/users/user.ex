@@ -11,7 +11,7 @@ defmodule Fixxon.Users.User do
   @primary_key {:id, :binary_id, autogenerate: true}
   @foreign_key_type :binary_id
   schema "users" do
-    field :role, Ecto.Enum, values: [:user, :admin], default: :user
+    field :role, Ecto.Enum, values: [:user, :supervisor, :admin], default: :user
     field :active, :boolean, default: true
     has_many(:logins, Fixxon.Users.Login)
     has_many(:batches, Fixxon.Production.Batch)
@@ -32,7 +32,7 @@ defmodule Fixxon.Users.User do
   def role_changeset(user_or_changeset, attrs) do
     user_or_changeset
     |> Ecto.Changeset.cast(attrs, [:role])
-    |> Ecto.Changeset.validate_inclusion(:role, ~w(user admin)a)
+    |> Ecto.Changeset.validate_inclusion(:role, ~w(user supervisor admin)a)
   end
 
   @doc """

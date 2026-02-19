@@ -5,7 +5,7 @@ defmodule Fixxon.UsersFixtures do
   """
 
   @doc """
-  Generate a non-Admin user.
+  Generate a regular user.
   """
   def user_fixture(attrs \\ %{}) do
     {:ok, user} =
@@ -21,7 +21,24 @@ defmodule Fixxon.UsersFixtures do
   end
 
   @doc """
-  Generate an Admin user.
+  Generate a supervisor user.
+  """
+  def supervisor_user_fixture(attrs \\ %{}) do
+    {:ok, user} =
+      attrs
+      |> Enum.into(%{
+        username: "user" <> Ecto.UUID.generate(),
+        password: "password",
+        password_confirmation: "password"
+      })
+      |> Fixxon.Users.create()
+
+    {:ok, user} = Fixxon.Users.set_supervisor_role(user)
+    user
+  end
+
+  @doc """
+  Generate an admin user.
   """
   def admin_user_fixture(attrs \\ %{}) do
     {:ok, user} =

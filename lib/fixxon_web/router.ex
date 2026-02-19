@@ -19,6 +19,10 @@ defmodule FixxonWeb.Router do
     plug Pow.Plug.RequireAuthenticated, error_handler: Pow.Phoenix.PlugErrorHandler
   end
 
+  pipeline :supervisor_or_admin do
+    plug FixxonWeb.EnsureRolePlug, [:supervisor, :admin]
+  end
+
   pipeline :admin do
     plug FixxonWeb.EnsureRolePlug, :admin
   end
@@ -60,11 +64,15 @@ defmodule FixxonWeb.Router do
   end
 
   scope "/admin", FixxonWeb do
+    pipe_through [:browser, :protected, :supervisor_or_admin]
+    get "/dashboard", DashboardController, :index
+  end
+
+  scope "/admin", FixxonWeb do
     pipe_through [:browser, :protected, :admin]
 
     resources "/batches", BatchController
     get "/logins", LoginHistoryController, :index
-    get "/dashboard", DashboardController, :index
     resources "/users", UserController
     get "/users/:id/password", UserController, :edit_password
     patch "/users/:id/password", UserController, :update_password

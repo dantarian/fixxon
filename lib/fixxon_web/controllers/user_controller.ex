@@ -74,6 +74,7 @@ defmodule FixxonWeb.UserController do
     updateUser =
       case user_params["role"] do
         "admin" -> &Users.set_admin_role/1
+        "supervisor" -> &Users.set_supervisor_role/1
         "user" -> &Users.set_user_role/1
         _ -> fn _ -> {:error, User.role_changeset(user, user_params)} end
       end

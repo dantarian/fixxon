@@ -13,7 +13,8 @@ defmodule FixxonWeb.UserControllerTest do
   @update_password_attrs %{password: "password123", password_confirmation: "password123"}
   @invalid_password_attrs %{password: "password123", password_confirmation: "mismatch"}
   @admin_role_attrs %{role: "admin"}
-  @non_admin_role_attrs %{role: "user"}
+  @supervisor_role_attrs %{role: "supervisor"}
+  @user_role_attrs %{role: "user"}
   @invalid_role_attrs %{role: "unknown"}
   @active_state_attrs %{state: "active"}
   @inactive_state_attrs %{state: "inactive"}
@@ -118,8 +119,18 @@ defmodule FixxonWeb.UserControllerTest do
       assert cell =~ "Admin"
     end
 
-    test "redirects when role is updated to non-admin", %{conn: conn, other_admin_user: user} do
-      response_conn = patch(conn, ~p"/admin/users/#{user}/role", user: @non_admin_role_attrs)
+    test "redirects when role is updated to supervisor", %{conn: conn, user: user} do
+      response_conn = patch(conn, ~p"/admin/users/#{user}/role", user: @supervisor_role_attrs)
+      assert redirected_to(response_conn) == ~p"/admin/users"
+
+      response_conn = get(conn, ~p"/admin/users")
+      assert {:ok, document} = html_response(response_conn, 200) |> Floki.parse_document()
+      cell = document |> Floki.find("#user-row-#{user.id} td:nth-child(2)") |> Floki.raw_html()
+      assert cell =~ "Supervisor"
+    end
+
+    test "redirects when role is updated to user", %{conn: conn, other_admin_user: user} do
+      response_conn = patch(conn, ~p"/admin/users/#{user}/role", user: @user_role_attrs)
       assert redirected_to(response_conn) == ~p"/admin/users"
 
       response_conn = get(conn, ~p"/admin/users")
@@ -138,7 +149,7 @@ defmodule FixxonWeb.UserControllerTest do
       conn: conn,
       admin_user: user
     } do
-      response_conn = patch(conn, ~p"/admin/users/#{user}/role", user: @non_admin_role_attrs)
+      response_conn = patch(conn, ~p"/admin/users/#{user}/role", user: @user_role_attrs)
       assert redirected_to(response_conn) == ~p"/admin/users"
 
       assert %{"error" => "You cannot perform this operation on yourself."} =

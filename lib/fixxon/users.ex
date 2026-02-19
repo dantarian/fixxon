@@ -157,7 +157,7 @@ defmodule Fixxon.Users do
   end
 
   @doc """
-  Turns a non-admin user into an admin user.
+  Turns a user into an admin user.
   """
   @spec set_admin_role(t()) :: {:ok, t()} | {:error, Ecto.Changeset.t()}
   def set_admin_role(user) do
@@ -167,7 +167,17 @@ defmodule Fixxon.Users do
   end
 
   @doc """
-  Turns an admin user into a non-admin user.
+  Turns a user into a supervisor user.
+  """
+  @spec set_supervisor_role(t()) :: {:ok, t()} | {:error, Ecto.Changeset.t()}
+  def set_supervisor_role(user) do
+    user
+    |> User.role_changeset(%{role: :supervisor})
+    |> Repo.update()
+  end
+
+  @doc """
+  Turns a user into a non-admin user.
   """
   @spec set_user_role(t()) :: {:ok, t()} | {:error, Ecto.Changeset.t()}
   def set_user_role(user) do
@@ -182,6 +192,13 @@ defmodule Fixxon.Users do
   @spec is_admin?(t()) :: boolean()
   def is_admin?(%{role: :admin}), do: true
   def is_admin?(_), do: false
+
+  @doc """
+  Checks whether the supplied user is a supervisor.
+  """
+  @spec is_supervisor?(t()) :: boolean()
+  def is_supervisor?(%{role: :supervisor}), do: true
+  def is_supervisor?(_), do: false
 
   @doc """
   Deactivates a user, preventing them from being able to log in.

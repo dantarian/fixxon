@@ -21,7 +21,7 @@
       <% end %>
     </div>
   </div>
-  <%= if Fixxon.Users.is_admin?(@current_user) do %>
+  <%= if Fixxon.Users.is_admin?(@current_user) or Fixxon.Users.is_supervisor?(@current_user) do %>
     <nav class="navbar">
       <div class="navbar-start"></div>
       <div class="navbar-center">
@@ -36,16 +36,18 @@
               <.link href={~p"/admin/dashboard"}>Dashboard</.link>
             </span>
           </li>
-          <li class="text-brand">
-            <span class="text-sm font-semibold leading-6">
-              <.link href={~p"/admin/users"}>Users</.link>
-            </span>
-          </li>
-          <li class="text-brand">
-            <span class="text-sm font-semibold leading-6">
-              <.link href={~p"/admin/logins"}>Login History</.link>
-            </span>
-          </li>
+          <%= if Fixxon.Users.is_admin?(@current_user) do %>
+            <li class="text-brand">
+              <span class="text-sm font-semibold leading-6">
+                <.link href={~p"/admin/users"}>Users</.link>
+              </span>
+            </li>
+            <li class="text-brand">
+              <span class="text-sm font-semibold leading-6">
+                <.link href={~p"/admin/logins"}>Login History</.link>
+              </span>
+            </li>
+          <% end %>
         </ul>
       </div>
       <div class="navbar-end"></div>

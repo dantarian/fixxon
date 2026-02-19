@@ -43,23 +43,38 @@
     <form method="post" action={~p"/admin/users/#{user}/role"} class="inline">
       <input name="_method" type="hidden" hidden="" value="patch" />
       <input name="_csrf_token" type="hidden" hidden="" value={get_csrf_token()} />
-      <%= if user.role == :admin do %>
-        <input name="user[role]" type="hidden" hidden="" id="user_role" value="user" />
-        <.button
-          class={"btn btn-sm btn-square tooltip #{if user.id == @current_user.id do "btn-disabled" end}"}
-          data-tip="Demote"
-        >
-          <.icon name="hero-chevron-double-down" />
-        </.button>
-      <% else %>
-        <input name="user[role]" type="hidden" hidden="" id="user_role" value="admin" />
-        <.button
-          class={"btn btn-sm btn-square tooltip #{if user.id == @current_user.id do "btn-disabled" end}"}
-          data-tip="Promote"
-        >
-          <.icon name="hero-chevron-double-up" />
-        </.button>
-      <% end %>
+      <input
+        name="user[role]"
+        type="hidden"
+        hidden=""
+        id="user_role"
+        value={"#{if user.role == :user, do: "supervisor", else: "admin"}"}
+      />
+      <.button
+        class={"btn btn-sm btn-square tooltip #{if (user.id == @current_user.id or user.role == :admin) do "btn-disabled" end}"}
+        data-tip="Promote"
+      >
+        <.icon name="hero-chevron-double-up" />
+      </.button>
+    </form>
+  </:action>
+  <:action :let={user}>
+    <form method="post" action={~p"/admin/users/#{user}/role"} class="inline">
+      <input name="_method" type="hidden" hidden="" value="patch" />
+      <input name="_csrf_token" type="hidden" hidden="" value={get_csrf_token()} />
+      <input
+        name="user[role]"
+        type="hidden"
+        hidden=""
+        id="user_role"
+        value={"#{if user.role == :admin, do: "supervisor", else: "user"}"}
+      />
+      <.button
+        class={"btn btn-sm btn-square tooltip #{if (user.id == @current_user.id or user.role == :user) do "btn-disabled" end}"}
+        data-tip="Demote"
+      >
+        <.icon name="hero-chevron-double-down" />
+      </.button>
     </form>
   </:action>
   <:action :let={user}>

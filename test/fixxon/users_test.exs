@@ -139,12 +139,15 @@ defmodule Fixxon.UsersTest do
     end
   end
 
-  test "set_admin_role/1 and set_user_role/1" do
+  test "set_admin_role/1, set_supervisor_role/1, and set_user_role/1" do
     assert {:ok, user} = Repo.insert(User.changeset(%User{}, @valid_params))
     assert user.role == :user
 
     assert {:ok, user} = Users.set_admin_role(user)
     assert user.role == :admin
+
+    assert {:ok, user} = Users.set_supervisor_role(user)
+    assert user.role == :supervisor
 
     assert {:ok, user} = Users.set_user_role(user)
     assert user.role == :user
@@ -169,6 +172,16 @@ defmodule Fixxon.UsersTest do
 
     assert {:ok, admin} = Users.create_admin(%{@valid_params | username: "admin_user"})
     assert Users.is_admin?(admin)
+  end
+
+  test "is_supervisor?/1" do
+    refute Users.is_supervisor?(nil)
+
+    assert {:ok, user} = Users.create(@valid_params)
+    refute Users.is_supervisor?(user)
+
+    assert {:ok, user} = Users.set_supervisor_role(user)
+    assert Users.is_supervisor?(user)
   end
 
   test "record_login/2 and list_logins/0" do

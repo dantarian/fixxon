@@ -15,7 +15,8 @@ defmodule Fixxon.Users.UserTest do
   test "role_changeset/2" do
     changeset = User.role_changeset(%User{}, %{role: "invalid"})
 
-    assert {"is invalid", [type: _, validation: :inclusion, enum: ["admin", "user"]]} =
+    assert {"is invalid",
+            [type: _, validation: :inclusion, enum: ["admin", "supervisor", "user"]]} =
              changeset.errors[:role]
 
     changeset = User.role_changeset(%User{}, %{role: :admin})

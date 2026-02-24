@@ -66,13 +66,13 @@ defmodule FixxonWeb.Router do
   scope "/admin", FixxonWeb do
     pipe_through [:browser, :protected, :supervisor_or_admin]
     get "/dashboard", DashboardController, :index
+    get "/logins", LoginHistoryController, :index
   end
 
   scope "/admin", FixxonWeb do
     pipe_through [:browser, :protected, :admin]
 
     resources "/batches", BatchController
-    get "/logins", LoginHistoryController, :index
     resources "/users", UserController
     get "/users/:id/password", UserController, :edit_password
     patch "/users/:id/password", UserController, :update_password

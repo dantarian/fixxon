@@ -71,7 +71,9 @@ config :phoenix, :json_library, Jason
 config :fixxon, :pow,
   web_module: FixxonWeb,
   user: Fixxon.Users.User,
-  repo: Fixxon.Repo
+  repo: Fixxon.Repo,
+  cache_store_backend: Pow.Store.Backend.MnesiaCache,
+  credentials_cache_store: {Pow.Store.CredentialsCache, ttl: :timer.hours(4)}
 
 config :flop, repo: Fixxon.Repo
 

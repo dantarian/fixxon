@@ -4,7 +4,8 @@
     "nodejs@latest",
     "github:NixOS/nixpkgs/7cc0bff31a3a705d3ac4fdceb030a17239412210#elixir",
     "postgresql@latest",
-    "pre-commit@4.3.0"
+    "pre-commit@4.3.0",
+    "dexter@0.7.1"
   ],
   "env": {
     "ERL_AFLAGS": "-kernel shell_history enabled"
@@ -12,8 +13,8 @@
   "env_from": ".env",
   "shell": {
     "scripts": {
-      "init_hook": "pre-commit install --hook-type commit-msg",
-      "initdb": "initdb",
+      "init_hook":      "pre-commit install --hook-type commit-msg",
+      "initdb":         "initdb",
       "create-db-user": "psql -c \"CREATE USER ${POSTGRES_USER} WITH SUPERUSER CREATEDB PASSWORD '${POSTGRES_PASSWORD}';\" postgres",
       "deploy": [
         "git pull",

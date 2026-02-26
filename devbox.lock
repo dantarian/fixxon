@@ -1,6 +1,54 @@
 {
   "lockfile_version": "1",
   "packages": {
+    "dexter@0.7.1": {
+      "last_modified": "2026-07-23T05:10:05Z",
+      "resolved": "github:NixOS/nixpkgs/7525d999cd850b9a488817abc89c75dc733acf17#dexter",
+      "source": "devbox-search",
+      "version": "0.7.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/ph1q9hld8x7z7vq1nrgdcyn46sq4avyc-dexter-0.7.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/ph1q9hld8x7z7vq1nrgdcyn46sq4avyc-dexter-0.7.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/9q3m4yagr5li8ks4rd0ij5w3nffx24g1-dexter-0.7.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/9q3m4yagr5li8ks4rd0ij5w3nffx24g1-dexter-0.7.1"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/k4qhry0c681zw2xfix216911skgk129s-dexter-0.7.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/k4qhry0c681zw2xfix216911skgk129s-dexter-0.7.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/ffplp2f6ca2gxyna09cajvkxjgzfsqfs-dexter-0.7.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/ffplp2f6ca2gxyna09cajvkxjgzfsqfs-dexter-0.7.1"
+        }
+      }
+    },
     "github:NixOS/nixpkgs/7cc0bff31a3a705d3ac4fdceb030a17239412210#elixir": {
       "last_modified": "1970-01-01T00:00:00Z",
       "resolved": "github:NixOS/nixpkgs/7cc0bff31a3a705d3ac4fdceb030a17239412210#elixir"
@@ -11,7 +59,7 @@
     },
     "nodejs@latest": {
       "last_modified": "2025-08-11T07:05:29Z",
-      "plugin_version": "0.0.2",
+      "plugin_version": "0.0.4",
       "resolved": "github:NixOS/nixpkgs/9585e9192aadc13ec3e49f33f8333bd3cda524df#nodejs_24",
       "source": "devbox-search",
       "version": "24.5.0",

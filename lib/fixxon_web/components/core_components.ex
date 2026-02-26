@@ -287,6 +287,10 @@ defmodule FixxonWeb.CoreComponents do
   attr :options, :list, doc: "the options to pass to Phoenix.HTML.Form.options_for_select/2"
   attr :multiple, :boolean, default: false, doc: "the multiple flag for select inputs"
 
+  attr :joined, :boolean,
+    default: false,
+    doc: "flag indicating whether the input is part of a joined group"
+
   attr :rest, :global,
     include: ~w(accept autocomplete capture cols disabled form list max maxlength min minlength
                 multiple pattern placeholder readonly required rows size step)
@@ -318,7 +322,7 @@ defmodule FixxonWeb.CoreComponents do
           name={@name}
           value="true"
           checked={@checked}
-          class="rounded border-zinc-300 text-zinc-900 focus:ring-0"
+          class={["rounded border-zinc-300 text-zinc-900 focus:ring-0", @joined && "join-item"]}
           {@rest}
         />
         {@label}
@@ -335,7 +339,10 @@ defmodule FixxonWeb.CoreComponents do
       <select
         id={@id}
         name={@name}
-        class="mt-2 block w-full rounded-md border border-gray-300 bg-white shadow-sm focus:border-zinc-400 focus:ring-0 sm:text-sm"
+        class={[
+          "mt-2 block w-full rounded-md border border-gray-300 bg-white shadow-sm focus:border-zinc-400 focus:ring-0 sm:text-sm",
+          @joined && "join-item"
+        ]}
         multiple={@multiple}
         {@rest}
       >
@@ -377,7 +384,7 @@ defmodule FixxonWeb.CoreComponents do
         id={@id}
         name={@name}
         class={[
-          "mt-2 block w-full rounded-lg text-zinc-900 focus:ring-0 sm:text-sm sm:leading-6 min-h-[6rem]",
+          "mt-2 block w-full rounded-lg text-zinc-900 focus:ring-0 sm:text-sm sm:leading-6 min-h-24",
           @errors == [] && "border-zinc-300 focus:border-zinc-400",
           @errors != [] && "border-rose-400 focus:border-rose-400"
         ]}
@@ -397,9 +404,11 @@ defmodule FixxonWeb.CoreComponents do
         type={@type}
         name={@name}
         id={@id}
+        placeholder={@prompt}
         value={Phoenix.HTML.Form.normalize_value(@type, @value)}
         class={[
           "mt-2 block w-full rounded-lg text-zinc-900 focus:ring-0 sm:text-sm sm:leading-6",
+          @joined && "join-item",
           @errors == [] && "border-zinc-300 focus:border-zinc-400",
           @errors != [] && "border-rose-400 focus:border-rose-400"
         ]}
@@ -496,7 +505,7 @@ defmodule FixxonWeb.CoreComponents do
 
     ~H"""
     <div class="overflow-y-auto px-4 sm:overflow-visible sm:px-0">
-      <table class="w-[40rem] mt-11 sm:w-full">
+      <table class="w-160 mt-11 sm:w-full">
         <thead class="text-sm text-left leading-6 text-zinc-500">
           <tr>
             <th :for={col <- @col} class="p-0 pb-4 pr-6 font-normal">{col[:label]}</th>
@@ -538,6 +547,55 @@ defmodule FixxonWeb.CoreComponents do
         </tbody>
       </table>
     </div>
+    """
+  end
+
+  def flop_table_opts(opts \\ []) do
+    [
+      container: true,
+      container_attrs: [class: "overflow-y-auto px-4 sm:overflow-visible sm:px-0"],
+      table_attrs: [class: "w-160 mt-11 sm:w-full"],
+      thead_attrs: [class: "text-sm text-left leading-6 text-zinc-500"],
+      thead_tr_attrs: [class: "p-0 pb-4 pr-6 font-normal"],
+      thead_th_attrs: [class: "p-0 pb-4 pr-6 font-normal"],
+      tbody_attrs: [
+        class:
+          "relative divide-y divide-zinc-100 border-t border-zinc-200 text-sm leading-6 text-zinc-700"
+      ],
+      tbody_tr_attrs: [class: "group hover:bg-zinc-50"],
+      tbody_td_attrs: [class: "py-4 pr-6"]
+    ] ++ opts
+  end
+
+  attr :fields, :list, required: true
+  attr :meta, Flop.Meta, required: true
+  attr :id, :string, default: nil
+  attr :on_change, :string, default: "update-filter"
+  attr :target, :string, default: nil
+
+  def filter_form(%{meta: meta} = assigns) do
+    assigns = assign(assigns, form: Phoenix.Component.to_form(meta), meta: nil)
+
+    ~H"""
+    <.form for={@form} id={@id} phx-target={@target} phx-change={@on_change} phx-submit={@on_change}>
+      <Flop.Phoenix.filter_fields :let={i} form={@form} fields={@fields}>
+        <div class="mt-4">
+          <.input
+            field={i.field}
+            label={i.label}
+            type={i.type}
+            prompt={i.rest[:prompt]}
+            phx-debounce={120}
+            {i.rest}
+          />
+        </div>
+      </Flop.Phoenix.filter_fields>
+
+      <div class="mt-4 flex flex-row gap-4 justify-end">
+        <button class="btn btn-outline btn-primary" name="clear">Clear filters</button>
+        <button class="btn btn-primary">Filter</button>
+      </div>
+    </.form>
     """
   end
 
@@ -612,10 +670,12 @@ defmodule FixxonWeb.CoreComponents do
   """
   attr :name, :string, required: true
   attr :class, :string, default: nil
+  attr :slot, :string, default: nil
+  attr :label, :string, default: nil
 
   def icon(%{name: "hero-" <> _} = assigns) do
     ~H"""
-    <span class={[@name, @class]} />
+    <span class={[@name, @class]} slot={@slot} aria-label={@label} />
     """
   end
 

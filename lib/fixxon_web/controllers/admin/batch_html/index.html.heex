@@ -1,0 +1,90 @@
+<.header>
+  Listing Batches
+</.header>
+
+<details class="collapse collapse-arrow bg-base-200 border-2 border-base-200 mt-4">
+  <summary class="collapse-title font-medium">Filters</summary>
+  <div class="collapse-content flex w-full flex-col bg-white rounded-b-2xl">
+    <.filter_form
+      fields={[
+        inserted_at: [
+          label: "From",
+          op: :>=,
+          type: "datetime-local"
+        ],
+        inserted_at: [
+          label: "To",
+          op: :<=,
+          type: "datetime-local"
+        ],
+        order_number: [
+          label: "Order Number",
+          type: "text"
+        ],
+        username: [
+          label: "Username",
+          op: :ilike,
+          type: "text"
+        ],
+        batch_type: [
+          label: "",
+          type: "radio-select",
+          options: [:stock, :order]
+        ],
+        button_type: [
+          label: "",
+          type: "radio-select",
+          options: [:names, :numbers]
+        ]
+      ]}
+      meta={@meta}
+      id="batch-filter-form"
+    />
+  </div>
+</details>
+
+<Flop.Phoenix.table
+  id="batches"
+  items={@batches}
+  meta={@meta}
+  path={~p"/admin/batches"}
+  opts={flop_table_opts()}
+>
+  <:col
+    :let={batch}
+    label="Time"
+    field={:inserted_at}
+    tbody_td_attrs={[class: "font-semibold text-zinc-900"]}
+  >
+    <FixxonWeb.Time.formatted_time datetime={batch.inserted_at} />
+  </:col>
+  <:col :let={batch} label="User" field={:username}>
+    {batch.user.username}
+  </:col>
+  <:col :let={batch} label="Batch Type" field={:batch_type}>
+    {batch.batch_type |> Atom.to_string() |> String.capitalize()}
+  </:col>
+  <:col :let={batch} label="Order Number" field={:order_number}>
+    {batch.order_number}
+  </:col>
+  <:col :let={batch} label="Button Type" field={:button_type}>
+    {batch.button_type |> Atom.to_string() |> String.capitalize()}
+  </:col>
+  <:col :let={batch} label="Count" field={:count}>
+    {batch.count}
+  </:col>
+</Flop.Phoenix.table>
+
+<Flop.Phoenix.pagination
+  meta={@meta}
+  path={~p"/admin/batches"}
+  disabled_link_attrs={[class: "btn btn-disabled"]}
+  class="join grid grid-cols-2 mt-4"
+>
+  <:previous attrs={[class: "btn join-item"]}>
+    Previous
+  </:previous>
+  <:next attrs={[class: "btn join-item"]}>
+    Next
+  </:next>
+</Flop.Phoenix.pagination>

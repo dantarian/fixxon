@@ -21,7 +21,7 @@ import "phoenix_html"
 import { Socket } from "phoenix"
 import { LiveSocket } from "phoenix_live_view"
 import topbar from "../vendor/topbar"
-import Chart, { registerables } from "chart.js/auto";
+import Chart, { registerables } from "chart.js/auto"
 
 let csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 let liveSocket = new LiveSocket("/live", Socket, {
@@ -65,6 +65,26 @@ document.addEventListener('change', (event) => {
   if (event.target.closest('[name="batch[batch_type]"')) {
     orderNumberHandler();
   }
+});
+
+// Form Clear buttons
+const clearButtons = document.querySelectorAll('[name="clear"]');
+clearButtons.forEach((button) => {
+  button.addEventListener('click', (e) => {
+    e.preventDefault();
+    const form = button.closest('form');
+    if (form) {
+      var inputs = form.querySelectorAll('input, textarea, select');
+      inputs.forEach((input) => {
+        if (input.type === 'hidden') return;
+        if (input.type === 'radio' || input.type === 'checkbox') {
+          input.checked = false;
+        } else {
+          input.value = '';
+        }
+      });
+    }
+  });
 });
 
 // Dashboard charts

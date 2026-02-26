@@ -72,12 +72,17 @@ defmodule FixxonWeb.Router do
   scope "/admin", FixxonWeb do
     pipe_through [:browser, :protected, :admin]
 
-    resources "/batches", BatchController
     resources "/users", UserController
     get "/users/:id/password", UserController, :edit_password
     patch "/users/:id/password", UserController, :update_password
     patch "/users/:id/role", UserController, :update_role
     patch "/users/:id/state", UserController, :update_state
+  end
+
+  scope "/admin", FixxonWeb.Admin, as: :admin do
+    pipe_through [:browser, :protected, :supervisor_or_admin]
+
+    resources "/batches", BatchController, only: [:index]
   end
 
   # Other scopes may use custom stacks.

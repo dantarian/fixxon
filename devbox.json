@@ -22,6 +22,9 @@
         "mix npmdeps.get",
         "MIX_ENV=prod mix compile",
         "PGHOST= PGDATA= MIX_ENV=prod mix ecto.migrate",
+        "MIX_ENV=prod mix assets.setup",
+        "MIX_ENV=prod mix assets.build",
+        "MIX_ENV=prod mix assets.deploy",
         "MIX_ENV=prod mix phx.gen.release",
         "MIX_ENV=prod mix release",
         "rsync --archive --itemize-changes --delete _build /srv/webapps/fixxon/"

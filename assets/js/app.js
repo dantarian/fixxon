@@ -145,7 +145,7 @@ if (dataString) {
         },
         title: {
           display: true,
-          text: 'Button production - today'
+          text: 'Button Production'
         }
       }
     }

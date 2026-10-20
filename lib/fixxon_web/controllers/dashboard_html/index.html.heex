@@ -5,3 +5,11 @@
 <div class="relative w-full">
   <canvas id="chart" data-points={@totals} />
 </div>
+
+<.simple_form for={@form} action={~p"/dashboard"} method="GET">
+  <.input field={@form[:start_date]} label="From (inclusive)" name="start_date" type="date" />
+  <.input field={@form[:end_date]} label="To (exclusive)" name="end_date" type="date" />
+  <:actions>
+    <.button>Apply</.button>
+  </:actions>
+</.simple_form>

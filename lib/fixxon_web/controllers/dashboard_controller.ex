@@ -1,13 +1,35 @@
 defmodule FixxonWeb.DashboardController do
   use FixxonWeb, :controller
 
-  def index(conn, _params) do
-    totals = Fixxon.Production.list_today_totals()
+  def index(conn, %{"start_date" => start_date, "end_date" => end_date}) do
+    {start_date, start_date_error} =
+      case Date.from_iso8601(start_date) do
+        {:ok, parsed_date} -> {parsed_date, nil}
+        {:error, error} -> {Date.utc_today(), error}
+      end
+
+    {end_date, end_date_error} =
+      case Date.from_iso8601(end_date) do
+        {:ok, parsed_date} -> {parsed_date, nil}
+        {:error, error} -> {Date.utc_today() |> Date.add(1), error}
+      end
+
+    totals = Fixxon.Production.list_totals(start_date, end_date)
 
     render(conn, :index,
+      form: Phoenix.Component.to_form(%{"start_date" => start_date, "end_date" => end_date}),
+      start_date_error: start_date_error,
+      end_date_error: end_date_error,
       totals: totals |> aggregate() |> Map.values() |> JsonSerde.serialize!(),
       page_title: "Dashboard"
     )
+  end
+
+  def index(conn, _) do
+    index(conn, %{
+      "start_date" => Date.utc_today() |> Date.to_iso8601(),
+      "end_date" => Date.utc_today() |> Date.add(1) |> Date.to_iso8601()
+    })
   end
 
   defp aggregate(data), do: do_aggregate(data, %{})

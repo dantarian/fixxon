@@ -33,15 +33,19 @@ defmodule Fixxon.Production do
     )
   end
 
-  def list_today_totals() do
-    date = Date.utc_today() |> Date.to_iso8601()
-    {:ok, start_of_day, _} = "#{date}T00:00:00Z" |> DateTime.from_iso8601()
+  def list_totals do
+    list_totals(Date.utc_today(), Date.utc_today() |> Date.add(1))
+  end
+
+  def list_totals(start_date, end_date) do
+    {:ok, start_time, _} = "#{Date.to_iso8601(start_date)}T00:00:00Z" |> DateTime.from_iso8601()
+    {:ok, end_time, _} = "#{Date.to_iso8601(end_date)}T00:00:00Z" |> DateTime.from_iso8601()
 
     Repo.all(
       from b in Batch,
         join: u in User,
         on: b.user_id == u.id,
-        where: b.inserted_at > ^start_of_day,
+        where: b.inserted_at >= ^start_time and b.inserted_at < ^end_time,
         group_by: [u.id, b.button_type],
         select: %{username: u.username, button_type: b.button_type, count: sum(b.count)}
     )

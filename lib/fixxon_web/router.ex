@@ -59,13 +59,13 @@ defmodule FixxonWeb.Router do
     pipe_through [:browser, :protected]
 
     resources "/batches", BatchController, only: [:new, :create, :edit, :update]
+    get "/dashboard", DashboardController, :index
 
     get "/", BatchController, :new
   end
 
   scope "/admin", FixxonWeb do
     pipe_through [:browser, :protected, :supervisor_or_admin]
-    get "/dashboard", DashboardController, :index
     get "/logins", LoginHistoryController, :index
   end
 

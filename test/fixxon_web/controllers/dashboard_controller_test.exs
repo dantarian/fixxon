@@ -8,7 +8,7 @@ defmodule FixxonWeb.DashboardControllerTest do
     setup [:create_admin_user, :authenticate, :create_batches]
 
     test "renders", %{conn: conn} do
-      conn = get(conn, ~p"/admin/dashboard")
+      conn = get(conn, ~p"/dashboard")
       assert html_response(conn, 200) =~ "Dashboard"
     end
   end
@@ -17,7 +17,7 @@ defmodule FixxonWeb.DashboardControllerTest do
     setup [:create_admin_user, :authenticate]
 
     test "renders", %{conn: conn} do
-      conn = get(conn, ~p"/admin/dashboard")
+      conn = get(conn, ~p"/dashboard")
       assert html_response(conn, 200) =~ "Dashboard"
     end
   end
@@ -26,7 +26,7 @@ defmodule FixxonWeb.DashboardControllerTest do
     setup [:create_supervisor_user, :authenticate]
 
     test "renders", %{conn: conn} do
-      conn = get(conn, ~p"/admin/dashboard")
+      conn = get(conn, ~p"/dashboard")
       assert html_response(conn, 200) =~ "Dashboard"
     end
   end
@@ -34,9 +34,9 @@ defmodule FixxonWeb.DashboardControllerTest do
   describe "access check - regular user" do
     setup [:create_regular_user, :authenticate]
 
-    test "redirects away", %{conn: conn} do
-      conn = get(conn, ~p"/admin/dashboard")
-      assert html_response(conn, 302)
+    test "renders", %{conn: conn} do
+      conn = get(conn, ~p"/dashboard")
+      assert html_response(conn, 200) =~ "Dashboard"
     end
   end
 
